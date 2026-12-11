@@ -1,46 +1,47 @@
-import { UmbLitElement as v } from "@umbraco-cms/backoffice/lit-element";
-import { html as n, repeat as m, css as f, state as d, customElement as z } from "@umbraco-cms/backoffice/external/lit";
-import { UMB_DOCUMENT_WORKSPACE_CONTEXT as x } from "@umbraco-cms/backoffice/document";
-import { S as w } from "./index-K_FP3dB7.js";
-var k = Object.defineProperty, $ = Object.getOwnPropertyDescriptor, y = (t) => {
+import { UmbLitElement as f } from "@umbraco-cms/backoffice/lit-element";
+import { html as u, repeat as m, css as z, state as d, customElement as x } from "@umbraco-cms/backoffice/external/lit";
+import { UMB_DOCUMENT_WORKSPACE_CONTEXT as w } from "@umbraco-cms/backoffice/document";
+import { S as k } from "./index-xaJZzd8p.js";
+var $ = Object.defineProperty, D = Object.getOwnPropertyDescriptor, y = (t) => {
   throw TypeError(t);
-}, r = (t, i, e, s) => {
-  for (var a = s > 1 ? void 0 : s ? $(i, e) : i, u = t.length - 1, c; u >= 0; u--)
-    (c = t[u]) && (a = (s ? c(i, e, a) : c(a)) || a);
-  return s && a && k(i, e, a), a;
-}, b = (t, i, e) => i.has(t) || y("Cannot " + e), p = (t, i, e) => (b(t, i, "read from private field"), i.get(t)), g = (t, i, e) => i.has(t) ? y("Cannot add the same private member more than once") : i instanceof WeakSet ? i.add(t) : i.set(t, e), D = (t, i, e, s) => (b(t, i, "write to private field"), i.set(t, e), e), S = (t, i, e) => (b(t, i, "access private method"), e), l, h, _;
-let o = class extends v {
+}, c = (t, i, e, s) => {
+  for (var a = s > 1 ? void 0 : s ? D(i, e) : i, p = t.length - 1, h; p >= 0; p--)
+    (h = t[p]) && (a = (s ? h(i, e, a) : h(a)) || a);
+  return s && a && $(i, e, a), a;
+}, g = (t, i, e) => i.has(t) || y("Cannot " + e), n = (t, i, e) => (g(t, i, "read from private field"), e ? e.call(t) : i.get(t)), b = (t, i, e) => i.has(t) ? y("Cannot add the same private member more than once") : i instanceof WeakSet ? i.add(t) : i.set(t, e), S = (t, i, e, s) => (g(t, i, "write to private field"), i.set(t, e), e), C = (t, i, e) => (g(t, i, "access private method"), e), l, r, _, v;
+let o = class extends f {
   constructor() {
-    super(), g(this, h), g(this, l), this._documentUnique = "", this.waiting = !1, this.pageData = void 0, this.consumeContext(x, (t) => {
+    super(), b(this, r), b(this, l), this._documentUnique = "", this.waiting = !1, this.pageData = void 0, this.consumeContext(w, (t) => {
       this.observe(t == null ? void 0 : t.unique, (i) => {
         this._documentUnique = i == null ? void 0 : i.toString();
       });
-    }), this.consumeContext(w, (t) => {
-      D(this, l, t);
+    }), this.consumeContext(k, (t) => {
+      S(this, l, t);
     });
   }
   async connectedCallback() {
-    super.connectedCallback(), p(this, l) != null && this._documentUnique && (this.pageData = await p(this, l).getPageData(this._documentUnique));
+    super.connectedCallback(), n(this, l) != null && this._documentUnique && (this.pageData = await n(this, l).getPageData(this._documentUnique));
   }
   async checkPage() {
     var t;
-    this.waiting = !0, this._documentUnique && (this.pageData = await ((t = p(this, l)) == null ? void 0 : t.checkPage(this._documentUnique, !1)), this.pageData && (this.waiting = !1));
+    if (this._documentUnique) {
+      this.waiting = !0;
+      try {
+        const i = await ((t = n(this, l)) == null ? void 0 : t.checkPage(this._documentUnique, !1));
+        i && (this.pageData = i);
+      } finally {
+        this.waiting = !1;
+      }
+    }
   }
   render() {
     var t, i, e, s;
-    return this.pageData === void 0 ? n`
-          <uui-box headline=${this.localize.term("sustainability_loadingReport")}>
-              <p><umb-localize key="sustainability_noReportYet">It looks like you haven't run a report on this page yet. Click the button below to get started.</umb-localize></p>
-              <uui-button label=${this.localize.term("sustainability_runReport")} look="primary" @click=${this.checkPage} .state=${this.waiting ? "waiting" : void 0}>
-                <umb-localize key="sustainability_runReport">Run sustainability report</umb-localize>
-              </uui-button>
-          </uui-box>
-      ` : n`
+    return n(this, r, _) ? u`
             <div class="container">
               ${m(
-      (t = this.pageData) == null ? void 0 : t.resourceGroups,
-      (a) => a.name,
-      (a) => S(this, h, _).call(this, a)
+      ((t = this.pageData) == null ? void 0 : t.resourceGroups) ?? [],
+      (a) => a.name ?? a.type,
+      (a) => C(this, r, v).call(this, a)
     )}
             </div>
             <div class="container">
@@ -69,26 +70,37 @@ let o = class extends v {
                 <p><umb-localize key="sustainability_estimationsGuideline">Please use as a guideline to diagnose and highlight potential areas of improvement.</umb-localize></p>
               </uui-box>
             </div>
-          `;
+          ` : u`
+          <uui-box headline=${this.localize.term("sustainability_loadingReport")}>
+              <p><umb-localize key="sustainability_noReportYet">It looks like you haven't run a report on this page yet. Click the button below to get started.</umb-localize></p>
+              <uui-button label=${this.localize.term("sustainability_runReport")} look="primary" @click=${this.checkPage} .state=${this.waiting ? "waiting" : void 0}>
+                <umb-localize key="sustainability_runReport">Run sustainability report</umb-localize>
+              </uui-button>
+          </uui-box>
+      `;
   }
 };
 l = /* @__PURE__ */ new WeakMap();
-h = /* @__PURE__ */ new WeakSet();
-_ = function(t) {
-  return n`
+r = /* @__PURE__ */ new WeakSet();
+_ = function() {
+  var t;
+  return !!this.pageData && (!!this.pageData.carbonRating || !!((t = this.pageData.resourceGroups) != null && t.length));
+};
+v = function(t) {
+  return u`
         <uui-box headline=${t.name}>
         <p slot="header-actions" class="resource-group-header"><umb-localize key="sustainability_totalSize">Total size:</umb-localize> ${(t.totalSize / 1024).toFixed(2)}KB</p>
           <ul class="resource-list">
           ${m(
-    t.resources,
+    t.resources ?? [],
     (i) => i.url,
-    (i) => n`<li>${i.url} (${((i == null ? void 0 : i.size) / 1024).toFixed(2)}KB)</li>`
+    (i) => u`<li>${i.url} (${((i == null ? void 0 : i.size) / 1024).toFixed(2)}KB)</li>`
   )}
           </ul>
         </uui-box>
       `;
 };
-o.styles = f`
+o.styles = z`
         :host {
             display: grid;
             gap: var(--uui-size-layout-1);
@@ -125,21 +137,21 @@ o.styles = f`
           margin-top: 0;
         }
     `;
-r([
+c([
   d()
 ], o.prototype, "_documentUnique", 2);
-r([
+c([
   d()
 ], o.prototype, "waiting", 2);
-r([
+c([
   d()
 ], o.prototype, "pageData", 2);
-o = r([
-  z("sustainability-workspace-view")
+o = c([
+  x("sustainability-workspace-view")
 ], o);
-const T = o;
+const U = o;
 export {
   o as SustainabilityWorkspaceElement,
-  T as default
+  U as default
 };
-//# sourceMappingURL=sustainability-workspace-view-CZfqbYSB.js.map
+//# sourceMappingURL=sustainability-workspace-view-Cr3liHUA.js.map

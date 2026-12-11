@@ -34,6 +34,14 @@ export class SustainabilityContext extends UmbControllerBase {
       return undefined;
     }
     if (data) {
+      // The server returns an empty response when it can't analyse the page
+      if (!data.carbonRating && !data.resourceGroups?.length) {
+        this.#notificationContext?.peek('danger', {
+          data: { message: "The page couldn't be analysed. Check that it is published and reachable, then run the report again." }
+        });
+        return undefined;
+      }
+
       if (!initialLoad) {
         await this.savePageData(pageGuid, data);
       }
