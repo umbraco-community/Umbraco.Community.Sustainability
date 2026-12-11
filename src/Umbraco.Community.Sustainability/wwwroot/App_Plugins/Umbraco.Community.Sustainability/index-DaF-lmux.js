@@ -15,7 +15,7 @@ const ke = {
   type: "workspaceView",
   alias: "Umbraco.Community.Sustainability.Workspace",
   name: "Sustainability Workspace",
-  js: () => import("./sustainability-workspace-view-BQGS5IS6.js"),
+  js: () => import("./sustainability-workspace-view-CuJtmUmH.js"),
   weight: 10,
   meta: {
     icon: "icon-eco",
@@ -43,7 +43,7 @@ const ke = {
   type: "workspace",
   alias: Pe,
   name: "Overview Root Workspace",
-  js: () => import("./overview-workspace.element-Y2H0a0Im.js"),
+  js: () => import("./overview-workspace.element-aiTawUiu.js"),
   meta: {
     entityType: re
   }
@@ -73,7 +73,7 @@ const ke = {
   type: "workspace",
   alias: qe,
   name: "Stats Root Workspace",
-  js: () => import("./stats-workspace.element-DLyUrXq7.js"),
+  js: () => import("./stats-workspace.element-DoK6W3u1.js"),
   meta: {
     entityType: se
   }
@@ -149,7 +149,7 @@ const ke = {
     alias: "Umbraco.Community.Sustainability.Localization.En",
     name: "Sustainability English Localization",
     meta: { culture: "en" },
-    js: () => import("./en-Dfekyw6n.js")
+    js: () => import("./en-C82DKNX3.js")
   }
 ], Fe = {
   bodySerializer: (a) => JSON.stringify(a, (e, t) => typeof t == "bigint" ? t.toString() : t)
@@ -955,4 +955,4 @@ export {
   lt as c,
   kt as o
 };
-//# sourceMappingURL=index-DFzPuOTH.js.map
+//# sourceMappingURL=index-DaF-lmux.js.map
