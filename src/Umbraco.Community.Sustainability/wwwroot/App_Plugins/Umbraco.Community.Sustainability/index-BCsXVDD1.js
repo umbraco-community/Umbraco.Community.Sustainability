@@ -2,7 +2,7 @@ var Q = (a) => {
   throw TypeError(a);
 };
 var G = (a, e, t) => e.has(a) || Q("Cannot " + t);
-var f = (a, e, t) => (G(a, e, "read from private field"), t ? t.call(a) : e.get(a)), x = (a, e, t) => e.has(a) ? Q("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(a) : e.set(a, t), I = (a, e, t, r) => (G(a, e, "write to private field"), r ? r.call(a, t) : e.set(a, t), t);
+var f = (a, e, t) => (G(a, e, "read from private field"), t ? t.call(a) : e.get(a)), j = (a, e, t) => e.has(a) ? Q("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(a) : e.set(a, t), I = (a, e, t, r) => (G(a, e, "write to private field"), r ? r.call(a, t) : e.set(a, t), t);
 import { UMB_AUTH_CONTEXT as pe } from "@umbraco-cms/backoffice/auth";
 import { UmbControllerBase as ae } from "@umbraco-cms/backoffice/class-api";
 import { tryExecute as $ } from "@umbraco-cms/backoffice/resources";
@@ -15,7 +15,7 @@ const De = {
   type: "workspaceView",
   alias: "Umbraco.Community.Sustainability.Workspace",
   name: "Sustainability Workspace",
-  js: () => import("./sustainability-workspace-view-Ce7TcbCq.js"),
+  js: () => import("./sustainability-workspace-view-C_JMR17E.js"),
   weight: 10,
   meta: {
     icon: "icon-eco",
@@ -39,22 +39,22 @@ const De = {
     entityType: re,
     menus: ["Umbraco.Community.Sustainability.Menu"]
   }
-}, Ae = [ke], Pe = "Sustainability.Workspace.Overview", je = "Sustainability.Workspace.Context", xe = {
+}, Ae = [ke], xe = "Sustainability.Workspace.Overview", Pe = "Sustainability.Workspace.Context", je = {
   type: "workspace",
-  alias: Pe,
+  alias: xe,
   name: "Overview Root Workspace",
-  js: () => import("./overview-workspace.element-kSav9nzK.js"),
+  js: () => import("./overview-workspace.element-Tq68w4Rm.js"),
   meta: {
     entityType: re
   }
 }, Ie = {
   type: "workspaceContext",
-  alias: je,
+  alias: Pe,
   name: "Overview Workspace Context",
   js: () => Promise.resolve().then(() => dt)
 }, Ee = [
   Ie,
-  xe
+  je
 ], Ue = [
   ...Ee,
   ...Ae
@@ -73,7 +73,7 @@ const De = {
   type: "workspace",
   alias: qe,
   name: "Stats Root Workspace",
-  js: () => import("./stats-workspace.element-D0MC2RuT.js"),
+  js: () => import("./stats-workspace.element-BCA_0rBX.js"),
   meta: {
     entityType: se
   }
@@ -136,14 +136,14 @@ const De = {
       match: B
     }
   ]
-}, Le = [
+}, He = [
   Re,
   We,
   Ve,
   Me,
   ...Ue,
   ...Be
-], He = [
+], Le = [
   {
     type: "localization",
     alias: "Umbraco.Community.Sustainability.Localization.En",
@@ -184,20 +184,20 @@ function Ye({
           headers: _,
           signal: w
         };
-        let P = new Request(g, k);
-        a && (P = await a(g, k));
-        const m = await (u.fetch ?? globalThis.fetch)(P);
+        let x = new Request(g, k);
+        a && (x = await a(g, k));
+        const m = await (u.fetch ?? globalThis.fetch)(x);
         if (!m.ok) throw new Error(`SSE failed: ${m.status} ${m.statusText}`);
         if (!m.body) throw new Error("No body in SSE response");
         const v = m.body.pipeThrough(new TextDecoderStream()).getReader();
         let b = "";
-        const H = () => {
+        const L = () => {
           try {
             v.cancel();
           } catch {
           }
         };
-        w.addEventListener("abort", H);
+        w.addEventListener("abort", L);
         try {
           for (; ; ) {
             const { done: ye, value: he } = await v.read();
@@ -223,33 +223,33 @@ function Ye({
                   const X = Number.parseInt(O.replace(/^retry:\s*/, ""), 10);
                   Number.isNaN(X) || (d = X);
                 }
-              let j, J = !1;
+              let P, J = !1;
               if (N.length) {
                 const O = N.join(`
 `);
                 try {
-                  j = JSON.parse(O), J = !0;
+                  P = JSON.parse(O), J = !0;
                 } catch {
-                  j = O;
+                  P = O;
                 }
               }
-              J && (s && await s(j), r && (j = await r(j))), t == null || t({
-                data: j,
+              J && (s && await s(P), r && (P = await r(P))), t == null || t({
+                data: P,
                 event: Y,
                 id: l,
                 retry: d
-              }), N.length && (yield j);
+              }), N.length && (yield P);
             }
           }
         } finally {
-          w.removeEventListener("abort", H), v.releaseLock();
+          w.removeEventListener("abort", L), v.releaseLock();
         }
         break;
       } catch (k) {
         if (e == null || e(k), i !== void 0 && h >= i)
           break;
-        const P = Math.min(d * 2 ** (h - 1), n ?? 3e4);
-        await S(P);
+        const x = Math.min(d * 2 ** (h - 1), n ?? 3e4);
+        await S(x);
       }
     }
   }() };
@@ -674,13 +674,13 @@ const it = () => ({
           ...k
         };
       }
-      const P = await y.text();
+      const x = await y.text();
       let W;
       try {
-        W = JSON.parse(P);
+        W = JSON.parse(x);
       } catch {
       }
-      throw W ?? P;
+      throw W ?? x;
     } catch (d) {
       let h = d;
       for (const w of s.error.fns)
@@ -781,7 +781,7 @@ class q {
 var C;
 class lt {
   constructor(e) {
-    x(this, C);
+    j(this, C);
     I(this, C, e);
   }
   async checkPage(e) {
@@ -808,7 +808,7 @@ var D;
 class ut extends ae {
   constructor(t) {
     super(t);
-    x(this, D);
+    j(this, D);
     I(this, D, new lt(this));
   }
   async checkPage(t) {
@@ -832,10 +832,10 @@ var T, A, U, z;
 class M extends ae {
   constructor(t) {
     super(t);
-    x(this, T);
-    x(this, A);
-    x(this, U);
-    x(this, z);
+    j(this, T);
+    j(this, A);
+    j(this, U);
+    j(this, z);
     I(this, U, new K(void 0)), this.overviewData = f(this, U).asObservable(), I(this, z, new K(void 0)), this.averageData = f(this, z).asObservable(), I(this, T, new ut(this)), this.consumeContext(we, (r) => {
       I(this, A, r);
     });
@@ -903,7 +903,7 @@ var ft = Object.defineProperty, yt = Object.getOwnPropertyDescriptor, fe = (a, e
   return r && s && ft(e, t, s), s;
 };
 const ht = "sustainability-carbon-rating";
-let L = class extends Se {
+let H = class extends Se {
   constructor() {
     super(...arguments), this.carbonRating = void 0;
   }
@@ -920,32 +920,23 @@ let L = class extends Se {
 };
 fe([
   ve({ type: String })
-], L.prototype, "carbonRating", 2);
-L = fe([
+], H.prototype, "carbonRating", 2);
+H = fe([
   Oe(ht)
-], L);
+], H);
 const Dt = (a, e) => {
-  e.registerMany(He), a.consumeContext(pe, async (t) => {
-    if (!t) return;
-    const r = t.getOpenApiConfiguration();
-    E.setConfig({
-      auth: () => t.getLatestToken(),
-      baseUrl: r.base,
-      credentials: r.credentials
-    }), E.interceptors.request.use(async (s, o) => {
-      const i = await r.token();
-      return s.headers.set("Authorization", `Bearer ${i}`), s;
-    }), e.registerMany([
+  e.registerMany(Le), a.consumeContext(pe, async (t) => {
+    t && (t.configureClient(E), e.registerMany([
       ...Te,
-      ...Le
-    ]), a.provideContext(de, new M(a));
+      ...He
+    ]), a.provideContext(de, new M(a)));
   });
 };
 export {
   de as S,
-  L as a,
+  H as a,
   ut as b,
   lt as c,
   Dt as o
 };
-//# sourceMappingURL=index-RhASU_aP.js.map
+//# sourceMappingURL=index-BCsXVDD1.js.map
