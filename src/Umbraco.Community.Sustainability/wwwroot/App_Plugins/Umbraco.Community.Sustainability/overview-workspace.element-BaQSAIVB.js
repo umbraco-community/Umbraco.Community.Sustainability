@@ -1,14 +1,14 @@
-import { S as E } from "./index-AiaoYkjE.js";
+import { S as C } from "./index-6MjwFhhc.js";
 import { UmbLitElement as P } from "@umbraco-cms/backoffice/lit-element";
 import { DirectionModel as A } from "@umbraco-cms/backoffice/external/backend-api";
-import { html as u, repeat as H, css as I, state as y, customElement as j } from "@umbraco-cms/backoffice/external/lit";
-function x(t = "") {
-  return { "User-Agent": "co2js/".concat("0.16.9", " ").concat(t) };
+import { html as l, repeat as I, css as F, state as p, customElement as U } from "@umbraco-cms/backoffice/external/lit";
+function x(e = "") {
+  return { "User-Agent": "co2js/".concat("0.16.9", " ").concat(e) };
 }
-var q = Object.getOwnPropertyNames, G = (t, e) => function() {
-  return e || (0, t[q(t)[0]])((e = { exports: {} }).exports, e), e.exports;
-}, J = G({
-  "src/hosting-json.js"(t, e) {
+var j = Object.getOwnPropertyNames, q = (e, t) => function() {
+  return t || (0, e[j(e)[0]])((t = { exports: {} }).exports, t), t.exports;
+}, G = q({
+  "src/hosting-json.js"(e, t) {
     async function i(r, s) {
       return typeof r == "string" ? a(r, s) : o(r, s);
     }
@@ -16,16 +16,16 @@ var q = Object.getOwnPropertyNames, G = (t, e) => function() {
       return s.indexOf(r) > -1;
     }
     function n(r) {
-      return Object.entries(r).filter(([l, _]) => _.green).map(([l, _]) => _.url);
+      return Object.entries(r).filter(([h, _]) => _.green).map(([h, _]) => _.url);
     }
     function o(r, s) {
       let g = [];
-      for (let l of r)
-        s.indexOf(l) > -1 && g.push(l);
+      for (let h of r)
+        s.indexOf(h) > -1 && g.push(h);
       return g;
     }
-    function f(r, s) {
-      return typeof r == "string" ? D(r, s) : C(r, s);
+    function d(r, s) {
+      return typeof r == "string" ? D(r, s) : E(r, s);
     }
     function D(r, s) {
       return s.indexOf(r) > -1 ? r : {
@@ -33,116 +33,126 @@ var q = Object.getOwnPropertyNames, G = (t, e) => function() {
         green: !1
       };
     }
-    function C(r, s) {
+    function E(r, s) {
       const g = {};
-      for (let l of r)
-        g[l] = D(l, s);
+      for (let h of r)
+        g[h] = D(h, s);
       return g;
     }
-    e.exports = {
+    t.exports = {
       check: i,
       greenDomainsFromResults: n,
-      find: f
+      find: d
     };
   }
 });
-const W = J();
-function M(t, e) {
-  const i = typeof e == "string" ? { userAgentIdentifier: e } : e;
+const J = G();
+function W(e, t) {
+  const i = typeof t == "string" ? { userAgentIdentifier: t } : t;
   if (i != null && i.db && i.verbose)
     throw new Error("verbose mode cannot be used with a local lookup database");
-  return typeof t == "string" ? T(t, i) : F(t, i);
+  return typeof e == "string" ? M(e, i) : L(e, i);
 }
-async function T(t, e = {}) {
+async function M(e, t = {}) {
   const i = await fetch(
-    "https://api.thegreenwebfoundation.org/greencheck/".concat(t),
+    "https://api.thegreenwebfoundation.org/greencheck/".concat(e),
     {
-      headers: x(e.userAgentIdentifier)
+      headers: x(t.userAgentIdentifier)
     }
   );
-  if (e != null && e.db)
-    return W.check(t, e.db);
+  if (t != null && t.db)
+    return J.check(e, t.db);
   const a = await i.json();
-  return e.verbose ? a : a.green;
+  return t.verbose ? a : a.green;
 }
-async function F(t, e = {}) {
+async function L(e, t = {}) {
   try {
-    const i = "https://api.thegreenwebfoundation.org/v2/greencheckmulti", a = JSON.stringify(t), o = await (await fetch("".concat(i, "/").concat(a), {
-      headers: x(e.userAgentIdentifier)
+    const i = "https://api.thegreenwebfoundation.org/v2/greencheckmulti", a = JSON.stringify(e), o = await (await fetch("".concat(i, "/").concat(a), {
+      headers: x(t.userAgentIdentifier)
     })).json();
-    return e.verbose ? o : L(o);
+    return t.verbose ? o : T(o);
   } catch {
-    return e.verbose ? {} : [];
+    return t.verbose ? {} : [];
   }
 }
-function L(t) {
-  return Object.entries(t).filter(([a, n]) => n.green).map(([a, n]) => n.url);
+function T(e) {
+  return Object.entries(e).filter(([a, n]) => n.green).map(([a, n]) => n.url);
 }
 var B = {
-  check: M
+  check: W
 };
-function U(t, e) {
-  return B.check(t, e);
+function Y(e, t) {
+  return B.check(e, t);
 }
-var Y = U, K = Object.defineProperty, V = Object.getOwnPropertyDescriptor, z = (t) => {
-  throw TypeError(t);
-}, m = (t, e, i, a) => {
-  for (var n = a > 1 ? void 0 : a ? V(e, i) : e, o = t.length - 1, f; o >= 0; o--)
-    (f = t[o]) && (n = (a ? f(e, i, n) : f(n)) || n);
-  return a && n && K(e, i, n), n;
-}, w = (t, e, i) => e.has(t) || z("Cannot " + i), v = (t, e, i) => (w(t, e, "read from private field"), i ? i.call(t) : e.get(t)), p = (t, e, i) => e.has(t) ? z("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), X = (t, e, i, a) => (w(t, e, "write to private field"), e.set(t, i), i), d = (t, e, i) => (w(t, e, "access private method"), i), c, k, h, O, $, S, N, R;
-const Q = "overview-workspace";
-let b = class extends P {
+var K = Y, V = Object.defineProperty, X = Object.getOwnPropertyDescriptor, z = (e) => {
+  throw TypeError(e);
+}, m = (e, t, i, a) => {
+  for (var n = a > 1 ? void 0 : a ? X(t, i) : t, o = e.length - 1, d; o >= 0; o--)
+    (d = e[o]) && (n = (a ? d(t, i, n) : d(n)) || n);
+  return a && n && V(t, i, n), n;
+}, w = (e, t, i) => t.has(e) || z("Cannot " + i), v = (e, t, i) => (w(e, t, "read from private field"), i ? i.call(e) : t.get(e)), y = (e, t, i) => t.has(e) ? z("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Q = (e, t, i, a) => (w(e, t, "write to private field"), t.set(e, i), i), f = (e, t, i) => (w(e, t, "access private method"), i), b, k, u, O, $, S, H, N, R;
+const Z = "overview-workspace", ee = K;
+let c = class extends P {
   constructor() {
-    super(), p(this, h), p(this, c), p(this, k, {
+    super(), y(this, u), y(this, b), y(this, k, {
       year: "numeric",
       month: "2-digit",
       day: "2-digit",
       hour: "2-digit",
       minute: "2-digit",
       hour12: !0
-    }), this._greenHost = !1, this.consumeContext(E, (t) => {
-      t && (X(this, c, t), this.observe(v(this, c).overviewData, (e) => {
-        e && (this._overviewData = e);
-      }), this.observe(v(this, c).averageData, (e) => {
-        e && (this._averageData = e);
-      }), v(this, c).getOverviewData(A.DESCENDING, "RequestDate", 1, 10), v(this, c).getAverageData());
+    }), this._greenHostFailed = !1, this.consumeContext(C, (e) => {
+      e && (Q(this, b, e), this.observe(v(this, b).overviewData, (t) => {
+        t && (this._overviewData = t);
+      }), this.observe(v(this, b).averageData, (t) => {
+        t && (this._averageData = t);
+      }), v(this, b).getOverviewData(A.DESCENDING, "RequestDate", 1, 10), v(this, b).getAverageData());
     });
   }
-  async connectedCallback() {
-    super.connectedCallback(), Y.check(window.location.hostname, "Test") && (this._greenHost = !0);
+  // firstUpdated runs once per element, so reconnecting never starts a second check.
+  firstUpdated(e) {
+    super.firstUpdated(e), f(this, u, O).call(this);
   }
-  _calculateGrade(t) {
-    return t < 0.095 ? "A+" : t < 0.186 ? "A" : t < 0.341 ? "B" : t < 0.493 ? "C" : t < 0.656 ? "D" : t < 0.846 ? "E" : "F";
+  _calculateGrade(e) {
+    return e < 0.095 ? "A+" : e < 0.186 ? "A" : e < 0.341 ? "B" : e < 0.493 ? "C" : e < 0.656 ? "D" : e < 0.846 ? "E" : "F";
   }
   render() {
-    return u`
+    return l`
       <umb-body-layout headline=${this.localize.term("sustainability_overview")}>
         <div id="main">
-          ${d(this, h, O).call(this)}
-          ${d(this, h, $).call(this)}
-          ${d(this, h, R).call(this)}
+          ${f(this, u, $).call(this)}
+          ${f(this, u, S).call(this)}
+          ${f(this, u, R).call(this)}
         </div>
       </umb-body-layout>
     `;
   }
 };
-c = /* @__PURE__ */ new WeakMap();
+b = /* @__PURE__ */ new WeakMap();
 k = /* @__PURE__ */ new WeakMap();
-h = /* @__PURE__ */ new WeakSet();
-O = function() {
-  var t, e;
-  if (((e = (t = this._overviewData) == null ? void 0 : t.items) == null ? void 0 : e.length) === 0)
-    return u`
+u = /* @__PURE__ */ new WeakSet();
+O = async function() {
+  try {
+    const e = await ee(window.location.hostname, "Umbraco.Community.Sustainability");
+    if (typeof e != "boolean") throw new Error("Unexpected green hosting response");
+    this._greenHost = e;
+  } catch {
+    this._greenHostFailed = !0;
+  }
+};
+$ = function() {
+  var e, t;
+  if (((t = (e = this._overviewData) == null ? void 0 : e.items) == null ? void 0 : t.length) === 0)
+    return l`
         <uui-box>
           <umb-localize key="sustainability_noData">No data to show yet. Once you've run some tests, you'll see an overview of all your data here.</umb-localize>
         </uui-box>
       `;
 };
-$ = function() {
-  var t, e, i;
-  if (((e = (t = this._overviewData) == null ? void 0 : t.items) == null ? void 0 : e.length) !== 0)
-    return u`
+S = function() {
+  var e, t, i;
+  if (((t = (e = this._overviewData) == null ? void 0 : e.items) == null ? void 0 : t.length) !== 0)
+    return l`
       <div id="left-column">
         <uui-box>
           <uui-table class="overview-table">
@@ -152,10 +162,10 @@ $ = function() {
               <uui-table-head-cell><umb-localize key="sustainability_carbonRating">Carbon Rating</umb-localize></uui-table-head-cell>
             </uui-table-head>
 
-            ${H(
-      (i = this._overviewData) == null ? void 0 : i.items,
+            ${I(
+      ((i = this._overviewData) == null ? void 0 : i.items) ?? [],
       (a) => a,
-      (a) => u`
+      (a) => l`
                 <uui-table-row>
                   <uui-table-cell>
                     <a href='/umbraco/section/content/workspace/document/edit/${a.nodeKey}'>
@@ -183,29 +193,31 @@ $ = function() {
         </div>
       `;
 };
-S = function() {
-  return this._greenHost === void 0 ? u`
+H = function() {
+  return this._greenHostFailed ? l`
+        <p class="green-hosting-value"><umb-localize key="sustainability_greenHostingUnavailable">Unavailable</umb-localize></p>
+      ` : this._greenHost === void 0 ? l`
         <p class="green-hosting-value"><umb-localize key="sustainability_greenHostingLoading">Loading...</umb-localize></p>
-      ` : this._greenHost === !1 ? u`
+      ` : this._greenHost === !1 ? l`
         <p class="green-hosting-value"><umb-localize key="sustainability_greenHostingNo">No</umb-localize></p>
-      ` : u`
+      ` : l`
       <p class="green-hosting-value"><umb-localize key="sustainability_greenHostingYes">Yes</umb-localize></p>
     `;
 };
 N = function() {
-  return u`
+  return l`
     <uui-box headline=${this.localize.term("sustainability_greenHosting")} class="sidebar-box">
       <div slot="header"><umb-localize key="sustainability_greenHostingPoweredBy">Powered by</umb-localize> <a href="https://www.thegreenwebfoundation.org/co2-js/" target="_blank">CO2.js</a></div>
-      ${d(this, h, S).call(this)}
+      ${f(this, u, H).call(this)}
     </uui-box>
     `;
 };
 R = function() {
-  var t, e, i, a, n, o;
-  if (((e = (t = this._overviewData) == null ? void 0 : t.items) == null ? void 0 : e.length) !== 0)
-    return u`
+  var e, t, i, a, n, o;
+  if (((t = (e = this._overviewData) == null ? void 0 : e.items) == null ? void 0 : t.length) !== 0)
+    return l`
         <div id="right-column">
-          ${d(this, h, N).call(this)}
+          ${f(this, u, N).call(this)}
 
           <uui-box headline=${this.localize.term("sustainability_averageCarbonRating")} class="sidebar-box">
             <sustainability-carbon-rating .carbonRating=${this._calculateGrade((i = this._averageData) == null ? void 0 : i.emissions)}>
@@ -223,8 +235,8 @@ R = function() {
         </div>
       `;
 };
-b.styles = [
-  I`
+c.styles = [
+  F`
       #main {
         display: grid;
         gap: var(--uui-size-layout-1);
@@ -245,20 +257,23 @@ b.styles = [
     `
 ];
 m([
-  y()
-], b.prototype, "_overviewData", 2);
+  p()
+], c.prototype, "_overviewData", 2);
 m([
-  y()
-], b.prototype, "_averageData", 2);
+  p()
+], c.prototype, "_averageData", 2);
 m([
-  y()
-], b.prototype, "_greenHost", 2);
-b = m([
-  j(Q)
-], b);
-const ae = b;
+  p()
+], c.prototype, "_greenHost", 2);
+m([
+  p()
+], c.prototype, "_greenHostFailed", 2);
+c = m([
+  U(Z)
+], c);
+const ne = c;
 export {
-  b as OverviewRootWorkspaceElement,
-  ae as default
+  c as OverviewRootWorkspaceElement,
+  ne as default
 };
-//# sourceMappingURL=overview-workspace.element-BRDwN0fZ.js.map
+//# sourceMappingURL=overview-workspace.element-BaQSAIVB.js.map

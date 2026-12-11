@@ -7,6 +7,10 @@ import { hosting } from '@tgwf/co2';
 
 const elementName = "overview-workspace";
 
+// co2.js exports `hosting` as the check function itself (async, resolves to a boolean),
+// but the installed @types/tgwf__co2 describes an older `hosting.check` shape.
+const checkHosting = hosting as unknown as (domain: string, userAgentIdentifier?: string) => Promise<boolean>;
+
 @customElement(elementName)
 export class OverviewRootWorkspaceElement extends UmbLitElement {
 
@@ -28,7 +32,10 @@ export class OverviewRootWorkspaceElement extends UmbLitElement {
   _averageData?: AveragePageMetrics;
 
   @state()
-  _greenHost: boolean = false;
+  _greenHost?: boolean;
+
+  @state()
+  _greenHostFailed: boolean = false;
 
   constructor() {
     super();
@@ -52,11 +59,21 @@ export class OverviewRootWorkspaceElement extends UmbLitElement {
     });
   }
 
-  async connectedCallback() {
-    super.connectedCallback();
+  // firstUpdated runs once per element, so reconnecting never starts a second check.
+  firstUpdated(changedProperties: Map<PropertyKey, unknown>) {
+    super.firstUpdated(changedProperties);
+    this.#checkGreenHost();
+  }
 
-    if (hosting.check(window.location.hostname, 'Test')) {
-      this._greenHost = true;
+  async #checkGreenHost() {
+    try {
+      const result = await checkHosting(window.location.hostname, 'Umbraco.Community.Sustainability');
+      // co2.js returns res.green unchecked, so an error body gives undefined.
+      if (typeof result !== 'boolean') throw new Error('Unexpected green hosting response');
+      this._greenHost = result;
+    } catch {
+      // Offline or blocked: show "unavailable" rather than a wrong "No".
+      this._greenHostFailed = true;
     }
   }
 
@@ -84,7 +101,7 @@ export class OverviewRootWorkspaceElement extends UmbLitElement {
             </uui-table-head>
 
             ${repeat(
-        this._overviewData?.items!,
+        this._overviewData?.items ?? [],
         (item: PageMetric) => item,
         (item: PageMetric) => html`
                 <uui-table-row>
@@ -137,7 +154,12 @@ export class OverviewRootWorkspaceElement extends UmbLitElement {
   }
 
   #renderGreenHostingValue() {
-    if (this._greenHost === undefined) {
+    if (this._greenHostFailed) {
+      return html`
+        <p class="green-hosting-value"><umb-localize key="sustainability_greenHostingUnavailable">Unavailable</umb-localize></p>
+      `
+    }
+    else if (this._greenHost === undefined) {
       return html`
         <p class="green-hosting-value"><umb-localize key="sustainability_greenHostingLoading">Loading...</umb-localize></p>
       `
