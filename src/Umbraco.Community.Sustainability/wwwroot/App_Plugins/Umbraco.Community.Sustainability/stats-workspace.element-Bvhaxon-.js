@@ -1,5 +1,5 @@
 import { html as _, repeat as A, css as H, state as n, customElement as L } from "@umbraco-cms/backoffice/external/lit";
-import { S as j } from "./index-xaJZzd8p.js";
+import { S as j } from "./index-jii1IAL6.js";
 import { UmbLitElement as q } from "@umbraco-cms/backoffice/lit-element";
 const m = {
   ASCENDING: "Ascending",
@@ -232,4 +232,4 @@ export {
   a as StatsRootWorkspaceElement,
   J as default
 };
-//# sourceMappingURL=stats-workspace.element-GZXtOGL9.js.map
+//# sourceMappingURL=stats-workspace.element-Bvhaxon-.js.map

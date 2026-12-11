@@ -1,4 +1,4 @@
-import { a as n, c as o, b as s, o as r } from "./index-xaJZzd8p.js";
+import { a as n, c as o, b as s, o as r } from "./index-jii1IAL6.js";
 import "@umbraco-cms/backoffice/auth";
 export {
   n as SustainabilityCarbonRating,

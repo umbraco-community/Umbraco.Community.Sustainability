@@ -17,7 +17,7 @@ const oe = {
   type: "workspaceView",
   alias: "Umbraco.Community.Sustainability.Workspace",
   name: "Sustainability Workspace",
-  js: () => import("./sustainability-workspace-view-Cr3liHUA.js"),
+  js: () => import("./sustainability-workspace-view-Kx5pZWZi.js"),
   weight: 10,
   meta: {
     icon: "icon-eco",
@@ -45,7 +45,7 @@ const oe = {
   type: "workspace",
   alias: me,
   name: "Overview Root Workspace",
-  js: () => import("./overview-workspace.element-DUFDyyEJ.js"),
+  js: () => import("./overview-workspace.element-D-b2F6g6.js"),
   meta: {
     entityType: V
   }
@@ -75,7 +75,7 @@ const oe = {
   type: "workspace",
   alias: ve,
   name: "Stats Root Workspace",
-  js: () => import("./stats-workspace.element-GZXtOGL9.js"),
+  js: () => import("./stats-workspace.element-Bvhaxon-.js"),
   meta: {
     entityType: B
   }
@@ -151,7 +151,7 @@ const oe = {
     alias: "Umbraco.Community.Sustainability.Localization.En",
     name: "Sustainability English Localization",
     meta: { culture: "en" },
-    js: () => import("./en-Dfekyw6n.js")
+    js: () => import("./en-C82DKNX3.js")
   }
 ];
 var xe = async (a, e) => {
@@ -589,4 +589,4 @@ export {
   Be as c,
   it as o
 };
-//# sourceMappingURL=index-xaJZzd8p.js.map
+//# sourceMappingURL=index-jii1IAL6.js.map
