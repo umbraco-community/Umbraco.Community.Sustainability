@@ -8,6 +8,8 @@ A package from the [Umbraco Community Sustainability Team](https://umbraco.com/b
 
 ## Installation
 > [!NOTE]
+> **v7.x** supports Umbraco v19
+> 
 > **v6.x** supports Umbraco v18
 > 
 > **v5.x** supports Umbraco v17
