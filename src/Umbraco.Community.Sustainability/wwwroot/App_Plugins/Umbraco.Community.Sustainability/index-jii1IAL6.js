@@ -4,7 +4,7 @@ var E = (a) => {
 };
 var Z = (a, e, t) => e in a ? K(a, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : a[e] = t;
 var R = (a, e, t) => Z(a, typeof e != "symbol" ? e + "" : e, t), q = (a, e, t) => e.has(a) || E("Cannot " + t);
-var l = (a, e, t) => (q(a, e, "read from private field"), t ? t.call(a) : e.get(a)), g = (a, e, t) => e.has(a) ? E("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(a) : e.set(a, t), v = (a, e, t, i) => (q(a, e, "write to private field"), i ? i.call(a, t) : e.set(a, t), t);
+var c = (a, e, t) => (q(a, e, "read from private field"), t ? t.call(a) : e.get(a)), g = (a, e, t) => e.has(a) ? E("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(a) : e.set(a, t), v = (a, e, t, i) => (q(a, e, "write to private field"), i ? i.call(a, t) : e.set(a, t), t);
 import { UMB_AUTH_CONTEXT as ee } from "@umbraco-cms/backoffice/auth";
 import { UmbControllerBase as M } from "@umbraco-cms/backoffice/class-api";
 import { tryExecute as T } from "@umbraco-cms/backoffice/resources";
@@ -12,12 +12,12 @@ import { UmbContextToken as te } from "@umbraco-cms/backoffice/context-api";
 import { UmbObjectState as W } from "@umbraco-cms/backoffice/observable-api";
 import { UMB_NOTIFICATION_CONTEXT as ae } from "@umbraco-cms/backoffice/notification";
 import { UmbLitElement as re } from "@umbraco-cms/backoffice/lit-element";
-import { property as ie, customElement as se, html as ne } from "@umbraco-cms/backoffice/external/lit";
+import { property as ie, customElement as ne, html as se } from "@umbraco-cms/backoffice/external/lit";
 const oe = {
   type: "workspaceView",
   alias: "Umbraco.Community.Sustainability.Workspace",
   name: "Sustainability Workspace",
-  js: () => import("./sustainability-workspace-view-CZfqbYSB.js"),
+  js: () => import("./sustainability-workspace-view-Kx5pZWZi.js"),
   weight: 10,
   meta: {
     icon: "icon-eco",
@@ -45,7 +45,7 @@ const oe = {
   type: "workspace",
   alias: me,
   name: "Overview Root Workspace",
-  js: () => import("./overview-workspace.element-CrFs0rBl.js"),
+  js: () => import("./overview-workspace.element-D-b2F6g6.js"),
   meta: {
     entityType: V
   }
@@ -75,7 +75,7 @@ const oe = {
   type: "workspace",
   alias: ve,
   name: "Stats Root Workspace",
-  js: () => import("./stats-workspace.element-DjkKik5D.js"),
+  js: () => import("./stats-workspace.element-Bvhaxon-.js"),
   meta: {
     entityType: B
   }
@@ -84,9 +84,9 @@ const oe = {
 ], Oe = [
   ...Se,
   ...ge
-], I = "Umbraco.Community.Sustainability.Section", L = "Umbraco.Community.Sustainability.Menu", De = {
+], j = "Umbraco.Community.Sustainability.Section", L = "Umbraco.Community.Sustainability.Menu", Ce = {
   type: "section",
-  alias: I,
+  alias: j,
   name: "Sustainability Section",
   weight: 0,
   meta: {
@@ -96,10 +96,10 @@ const oe = {
   conditions: [
     {
       alias: "Umb.Condition.SectionUserPermission",
-      match: I
+      match: j
     }
   ]
-}, Ce = {
+}, De = {
   type: "sectionView",
   alias: "Umbraco.Community.Sustainability.SectionView",
   name: "Sustainability Section View",
@@ -112,7 +112,7 @@ const oe = {
   conditions: [
     {
       alias: "Umb.Condition.SectionAlias",
-      match: I
+      match: j
     }
   ]
 }, Te = {
@@ -135,29 +135,29 @@ const oe = {
   conditions: [
     {
       alias: "Umb.Condition.SectionAlias",
-      match: I
+      match: j
     }
   ]
 }, _e = [
-  De,
   Ce,
+  De,
   Te,
   Ae,
   ...be,
   ...Oe
-], xe = [
+], ke = [
   {
     type: "localization",
     alias: "Umbraco.Community.Sustainability.Localization.En",
     name: "Sustainability English Localization",
     meta: { culture: "en" },
-    js: () => import("./en-Dfekyw6n.js")
+    js: () => import("./en-C82DKNX3.js")
   }
 ];
-var je = async (a, e) => {
+var xe = async (a, e) => {
   let t = typeof e == "function" ? await e(a) : e;
   if (t) return a.scheme === "bearer" ? `Bearer ${t}` : a.scheme === "basic" ? `Basic ${btoa(t)}` : t;
-}, Ie = { bodySerializer: (a) => JSON.stringify(a, (e, t) => typeof t == "bigint" ? t.toString() : t) }, Ue = (a) => {
+}, je = { bodySerializer: (a) => JSON.stringify(a, (e, t) => typeof t == "bigint" ? t.toString() : t) }, Ie = (a) => {
   switch (a) {
     case "label":
       return ".";
@@ -168,7 +168,7 @@ var je = async (a, e) => {
     default:
       return "&";
   }
-}, ke = (a) => {
+}, Ue = (a) => {
   switch (a) {
     case "form":
       return ",";
@@ -190,34 +190,34 @@ var je = async (a, e) => {
     default:
       return "&";
   }
-}, F = ({ allowReserved: a, explode: e, name: t, style: i, value: s }) => {
+}, F = ({ allowReserved: a, explode: e, name: t, style: i, value: n }) => {
   if (!e) {
-    let n = (a ? s : s.map((c) => encodeURIComponent(c))).join(ke(i));
+    let s = (a ? n : n.map((l) => encodeURIComponent(l))).join(Ue(i));
     switch (i) {
       case "label":
-        return `.${n}`;
+        return `.${s}`;
       case "matrix":
-        return `;${t}=${n}`;
+        return `;${t}=${s}`;
       case "simple":
-        return n;
+        return s;
       default:
-        return `${t}=${n}`;
+        return `${t}=${s}`;
     }
   }
-  let o = Ue(i), r = s.map((n) => i === "label" || i === "simple" ? a ? n : encodeURIComponent(n) : U({ allowReserved: a, name: t, value: n })).join(o);
+  let o = Ie(i), r = n.map((s) => i === "label" || i === "simple" ? a ? s : encodeURIComponent(s) : I({ allowReserved: a, name: t, value: s })).join(o);
   return i === "label" || i === "matrix" ? o + r : r;
-}, U = ({ allowReserved: a, name: e, value: t }) => {
+}, I = ({ allowReserved: a, name: e, value: t }) => {
   if (t == null) return "";
   if (typeof t == "object") throw new Error("Deeply-nested arrays/objects aren’t supported. Provide your own `querySerializer()` to handle these.");
   return `${e}=${a ? t : encodeURIComponent(t)}`;
-}, Y = ({ allowReserved: a, explode: e, name: t, style: i, value: s, valueOnly: o }) => {
-  if (s instanceof Date) return o ? s.toISOString() : `${t}=${s.toISOString()}`;
+}, Y = ({ allowReserved: a, explode: e, name: t, style: i, value: n, valueOnly: o }) => {
+  if (n instanceof Date) return o ? n.toISOString() : `${t}=${n.toISOString()}`;
   if (i !== "deepObject" && !e) {
-    let c = [];
-    Object.entries(s).forEach(([b, _]) => {
-      c = [...c, b, a ? _ : encodeURIComponent(_)];
+    let l = [];
+    Object.entries(n).forEach(([f, _]) => {
+      l = [...l, f, a ? _ : encodeURIComponent(_)];
     });
-    let y = c.join(",");
+    let y = l.join(",");
     switch (i) {
       case "form":
         return `${t}=${y}`;
@@ -229,47 +229,47 @@ var je = async (a, e) => {
         return y;
     }
   }
-  let r = Pe(i), n = Object.entries(s).map(([c, y]) => U({ allowReserved: a, name: i === "deepObject" ? `${t}[${c}]` : c, value: y })).join(r);
-  return i === "label" || i === "matrix" ? r + n : n;
+  let r = Pe(i), s = Object.entries(n).map(([l, y]) => I({ allowReserved: a, name: i === "deepObject" ? `${t}[${l}]` : l, value: y })).join(r);
+  return i === "label" || i === "matrix" ? r + s : s;
 }, $e = /\{[^{}]+\}/g, Ee = ({ path: a, url: e }) => {
   let t = e, i = e.match($e);
-  if (i) for (let s of i) {
-    let o = !1, r = s.substring(1, s.length - 1), n = "simple";
-    r.endsWith("*") && (o = !0, r = r.substring(0, r.length - 1)), r.startsWith(".") ? (r = r.substring(1), n = "label") : r.startsWith(";") && (r = r.substring(1), n = "matrix");
-    let c = a[r];
-    if (c == null) continue;
-    if (Array.isArray(c)) {
-      t = t.replace(s, F({ explode: o, name: r, style: n, value: c }));
+  if (i) for (let n of i) {
+    let o = !1, r = n.substring(1, n.length - 1), s = "simple";
+    r.endsWith("*") && (o = !0, r = r.substring(0, r.length - 1)), r.startsWith(".") ? (r = r.substring(1), s = "label") : r.startsWith(";") && (r = r.substring(1), s = "matrix");
+    let l = a[r];
+    if (l == null) continue;
+    if (Array.isArray(l)) {
+      t = t.replace(n, F({ explode: o, name: r, style: s, value: l }));
       continue;
     }
-    if (typeof c == "object") {
-      t = t.replace(s, Y({ explode: o, name: r, style: n, value: c, valueOnly: !0 }));
+    if (typeof l == "object") {
+      t = t.replace(n, Y({ explode: o, name: r, style: s, value: l, valueOnly: !0 }));
       continue;
     }
-    if (n === "matrix") {
-      t = t.replace(s, `;${U({ name: r, value: c })}`);
+    if (s === "matrix") {
+      t = t.replace(n, `;${I({ name: r, value: l })}`);
       continue;
     }
-    let y = encodeURIComponent(n === "label" ? `.${c}` : c);
-    t = t.replace(s, y);
+    let y = encodeURIComponent(s === "label" ? `.${l}` : l);
+    t = t.replace(n, y);
   }
   return t;
 }, H = ({ allowReserved: a, array: e, object: t } = {}) => (i) => {
-  let s = [];
+  let n = [];
   if (i && typeof i == "object") for (let o in i) {
     let r = i[o];
     if (r != null) if (Array.isArray(r)) {
-      let n = F({ allowReserved: a, explode: !0, name: o, style: "form", value: r, ...e });
-      n && s.push(n);
+      let s = F({ allowReserved: a, explode: !0, name: o, style: "form", value: r, ...e });
+      s && n.push(s);
     } else if (typeof r == "object") {
-      let n = Y({ allowReserved: a, explode: !0, name: o, style: "deepObject", value: r, ...t });
-      n && s.push(n);
+      let s = Y({ allowReserved: a, explode: !0, name: o, style: "deepObject", value: r, ...t });
+      s && n.push(s);
     } else {
-      let n = U({ allowReserved: a, name: o, value: r });
-      n && s.push(n);
+      let s = I({ allowReserved: a, name: o, value: r });
+      s && n.push(s);
     }
   }
-  return s.join("&");
+  return n.join("&");
 }, Re = (a) => {
   var t;
   if (!a) return "stream";
@@ -282,28 +282,28 @@ var je = async (a, e) => {
   }
 }, qe = async ({ security: a, ...e }) => {
   for (let t of a) {
-    let i = await je(t, e.auth);
+    let i = await xe(t, e.auth);
     if (!i) continue;
-    let s = t.name ?? "Authorization";
+    let n = t.name ?? "Authorization";
     switch (t.in) {
       case "query":
-        e.query || (e.query = {}), e.query[s] = i;
+        e.query || (e.query = {}), e.query[n] = i;
         break;
       case "cookie":
-        e.headers.append("Cookie", `${s}=${i}`);
+        e.headers.append("Cookie", `${n}=${i}`);
         break;
       case "header":
       default:
-        e.headers.set(s, i);
+        e.headers.set(n, i);
         break;
     }
     return;
   }
-}, N = (a) => We({ baseUrl: a.baseUrl, path: a.path, query: a.query, querySerializer: typeof a.querySerializer == "function" ? a.querySerializer : H(a.querySerializer), url: a.url }), We = ({ baseUrl: a, path: e, query: t, querySerializer: i, url: s }) => {
-  let o = s.startsWith("/") ? s : `/${s}`, r = (a ?? "") + o;
+}, N = (a) => We({ baseUrl: a.baseUrl, path: a.path, query: a.query, querySerializer: typeof a.querySerializer == "function" ? a.querySerializer : H(a.querySerializer), url: a.url }), We = ({ baseUrl: a, path: e, query: t, querySerializer: i, url: n }) => {
+  let o = n.startsWith("/") ? n : `/${n}`, r = (a ?? "") + o;
   e && (r = Ee({ path: e, url: r }));
-  let n = t ? i(t) : "";
-  return n.startsWith("?") && (n = n.substring(1)), n && (r += `?${n}`), r;
+  let s = t ? i(t) : "";
+  return s.startsWith("?") && (s = s.substring(1)), s && (r += `?${s}`), r;
 }, z = (a, e) => {
   var i;
   let t = { ...a, ...e };
@@ -313,12 +313,12 @@ var je = async (a, e) => {
   for (let t of a) {
     if (!t || typeof t != "object") continue;
     let i = t instanceof Headers ? t.entries() : Object.entries(t);
-    for (let [s, o] of i) if (o === null) e.delete(s);
-    else if (Array.isArray(o)) for (let r of o) e.append(s, r);
-    else o !== void 0 && e.set(s, typeof o == "object" ? JSON.stringify(o) : o);
+    for (let [n, o] of i) if (o === null) e.delete(n);
+    else if (Array.isArray(o)) for (let r of o) e.append(n, r);
+    else o !== void 0 && e.set(n, typeof o == "object" ? JSON.stringify(o) : o);
   }
   return e;
-}, k = class {
+}, U = class {
   constructor() {
     R(this, "_fns");
     this._fns = [];
@@ -344,33 +344,33 @@ var je = async (a, e) => {
   use(a) {
     return this._fns = [...this._fns, a], this._fns.length - 1;
   }
-}, Ne = () => ({ error: new k(), request: new k(), response: new k() }), ze = H({ allowReserved: !1, array: { explode: !0, style: "form" }, object: { explode: !0, style: "deepObject" } }), Me = { "Content-Type": "application/json" }, X = (a = {}) => ({ ...Ie, headers: Me, parseAs: "auto", querySerializer: ze, ...a }), Ve = (a = {}) => {
-  let e = z(X(), a), t = () => ({ ...e }), i = (r) => (e = z(e, r), t()), s = Ne(), o = async (r) => {
-    let n = { ...e, ...r, fetch: r.fetch ?? e.fetch ?? globalThis.fetch, headers: J(e.headers, r.headers) };
-    n.security && await qe({ ...n, security: n.security }), n.body && n.bodySerializer && (n.body = n.bodySerializer(n.body)), (n.body === void 0 || n.body === "") && n.headers.delete("Content-Type");
-    let c = N(n), y = { redirect: "follow", ...n }, b = new Request(c, y);
-    for (let m of s.request._fns) m && (b = await m(b, n));
-    let _ = n.fetch, u = await _(b);
-    for (let m of s.response._fns) m && (u = await m(u, b, n));
-    let x = { request: b, response: u };
+}, Ne = () => ({ error: new U(), request: new U(), response: new U() }), ze = H({ allowReserved: !1, array: { explode: !0, style: "form" }, object: { explode: !0, style: "deepObject" } }), Me = { "Content-Type": "application/json" }, X = (a = {}) => ({ ...je, headers: Me, parseAs: "auto", querySerializer: ze, ...a }), Ve = (a = {}) => {
+  let e = z(X(), a), t = () => ({ ...e }), i = (r) => (e = z(e, r), t()), n = Ne(), o = async (r) => {
+    let s = { ...e, ...r, fetch: r.fetch ?? e.fetch ?? globalThis.fetch, headers: J(e.headers, r.headers) };
+    s.security && await qe({ ...s, security: s.security }), s.body && s.bodySerializer && (s.body = s.bodySerializer(s.body)), (s.body === void 0 || s.body === "") && s.headers.delete("Content-Type");
+    let l = N(s), y = { redirect: "follow", ...s }, f = new Request(l, y);
+    for (let m of n.request._fns) m && (f = await m(f, s));
+    let _ = s.fetch, u = await _(f);
+    for (let m of n.response._fns) m && (u = await m(u, f, s));
+    let k = { request: f, response: u };
     if (u.ok) {
-      if (u.status === 204 || u.headers.get("Content-Length") === "0") return n.responseStyle === "data" ? {} : { data: {}, ...x };
-      let m = (n.parseAs === "auto" ? Re(u.headers.get("Content-Type")) : n.parseAs) ?? "json";
-      if (m === "stream") return n.responseStyle === "data" ? u.body : { data: u.body, ...x };
-      let C = await u[m]();
-      return m === "json" && (n.responseValidator && await n.responseValidator(C), n.responseTransformer && (C = await n.responseTransformer(C))), n.responseStyle === "data" ? C : { data: C, ...x };
+      if (u.status === 204 || u.headers.get("Content-Length") === "0") return s.responseStyle === "data" ? {} : { data: {}, ...k };
+      let m = (s.parseAs === "auto" ? Re(u.headers.get("Content-Type")) : s.parseAs) ?? "json";
+      if (m === "stream") return s.responseStyle === "data" ? u.body : { data: u.body, ...k };
+      let D = await u[m]();
+      return m === "json" && (s.responseValidator && await s.responseValidator(D), s.responseTransformer && (D = await s.responseTransformer(D))), s.responseStyle === "data" ? D : { data: D, ...k };
     }
-    let j = await u.text();
+    let x = await u.text();
     try {
-      j = JSON.parse(j);
+      x = JSON.parse(x);
     } catch {
     }
-    let D = j;
-    for (let m of s.error._fns) m && (D = await m(j, u, b, n));
-    if (D = D || {}, n.throwOnError) throw D;
-    return n.responseStyle === "data" ? void 0 : { error: D, ...x };
+    let C = x;
+    for (let m of n.error._fns) m && (C = await m(x, u, f, s));
+    if (C = C || {}, s.throwOnError) throw C;
+    return s.responseStyle === "data" ? void 0 : { error: C, ...k };
   };
-  return { buildUrl: N, connect: (r) => o({ ...r, method: "CONNECT" }), delete: (r) => o({ ...r, method: "DELETE" }), get: (r) => o({ ...r, method: "GET" }), getConfig: t, head: (r) => o({ ...r, method: "HEAD" }), interceptors: s, options: (r) => o({ ...r, method: "OPTIONS" }), patch: (r) => o({ ...r, method: "PATCH" }), post: (r) => o({ ...r, method: "POST" }), put: (r) => o({ ...r, method: "PUT" }), request: o, setConfig: i, trace: (r) => o({ ...r, method: "TRACE" }) };
+  return { buildUrl: N, connect: (r) => o({ ...r, method: "CONNECT" }), delete: (r) => o({ ...r, method: "DELETE" }), get: (r) => o({ ...r, method: "GET" }), getConfig: t, head: (r) => o({ ...r, method: "HEAD" }), interceptors: n, options: (r) => o({ ...r, method: "OPTIONS" }), patch: (r) => o({ ...r, method: "PATCH" }), post: (r) => o({ ...r, method: "POST" }), put: (r) => o({ ...r, method: "PUT" }), request: o, setConfig: i, trace: (r) => o({ ...r, method: "TRACE" }) };
 };
 const w = Ve(X({
   baseUrl: "http://localhost:50172",
@@ -419,22 +419,22 @@ class Be {
     v(this, d, e);
   }
   async checkPage(e) {
-    return await T(l(this, d), A.checkPage({ query: { pageGuid: e } }));
+    return await T(c(this, d), A.checkPage({ query: { pageGuid: e } }));
   }
   async getPageData(e) {
-    return await T(l(this, d), A.getPageData({ query: { pageGuid: e } }));
+    return await T(c(this, d), A.getPageData({ query: { pageGuid: e } }));
   }
   async savePageData(e, t) {
-    return await T(l(this, d), A.savePageData({
+    return await T(c(this, d), A.savePageData({
       query: { pageGuid: e },
       body: t
     }));
   }
-  async getOverviewData(e, t, i, s) {
-    return await T(l(this, d), A.getOverviewData({ query: { direction: e, orderBy: t, pageNumber: i, pageSize: s } }));
+  async getOverviewData(e, t, i, n) {
+    return await T(c(this, d), A.getOverviewData({ query: { direction: e, orderBy: t, pageNumber: i, pageSize: n } }));
   }
   async getAverageData() {
-    return await T(l(this, d), A.getAverageData());
+    return await T(c(this, d), A.getAverageData());
   }
 }
 d = new WeakMap();
@@ -446,51 +446,58 @@ class Le extends M {
     v(this, h, new Be(this));
   }
   async checkPage(t) {
-    return await l(this, h).checkPage(t);
+    return await c(this, h).checkPage(t);
   }
   async getPageData(t) {
-    return await l(this, h).getPageData(t);
+    return await c(this, h).getPageData(t);
   }
   async savePageData(t, i) {
-    return await l(this, h).savePageData(t, i);
+    return await c(this, h).savePageData(t, i);
   }
-  async getOverviewData(t, i, s, o) {
-    return await l(this, h).getOverviewData(t, i, s, o);
+  async getOverviewData(t, i, n, o) {
+    return await c(this, h).getOverviewData(t, i, n, o);
   }
   async getAverageData() {
-    return await l(this, h).getAverageData();
+    return await c(this, h).getAverageData();
   }
 }
 h = new WeakMap();
-var p, f, S, O;
+var p, b, S, O;
 class P extends M {
   constructor(t) {
     super(t);
     g(this, p);
-    g(this, f);
+    g(this, b);
     g(this, S);
     g(this, O);
-    v(this, S, new W(void 0)), this.overviewData = l(this, S).asObservable(), v(this, O, new W(void 0)), this.averageData = l(this, O).asObservable(), v(this, p, new Le(this)), this.consumeContext(ae, (i) => {
-      v(this, f, i);
+    v(this, S, new W(void 0)), this.overviewData = c(this, S).asObservable(), v(this, O, new W(void 0)), this.averageData = c(this, O).asObservable(), v(this, p, new Le(this)), this.consumeContext(ae, (i) => {
+      v(this, b, i);
     });
   }
   async checkPage(t, i = !0) {
-    var r;
-    const { data: s, error: o } = await l(this, p).checkPage(t);
+    var r, s, l;
+    const { data: n, error: o } = await c(this, p).checkPage(t);
     if (o) {
-      (r = l(this, f)) == null || r.peek("danger", {
+      (r = c(this, b)) == null || r.peek("danger", {
         data: { message: "Failed to check page sustainability." }
       });
       return;
     }
-    if (s)
-      return i || await this.savePageData(t, s), s;
+    if (n) {
+      if (!n.carbonRating && !((s = n.resourceGroups) != null && s.length)) {
+        (l = c(this, b)) == null || l.peek("danger", {
+          data: { message: "The page couldn't be analysed. Check that it is published and reachable, then run the report again." }
+        });
+        return;
+      }
+      return i || await this.savePageData(t, n), n;
+    }
   }
   async getPageData(t) {
     var o;
-    const { data: i, error: s } = await l(this, p).getPageData(t);
-    if (s) {
-      (o = l(this, f)) == null || o.peek("danger", {
+    const { data: i, error: n } = await c(this, p).getPageData(t);
+    if (n) {
+      (o = c(this, b)) == null || o.peek("danger", {
         data: { message: "Failed to load page data." }
       });
       return;
@@ -499,32 +506,32 @@ class P extends M {
       return i;
   }
   async savePageData(t, i) {
-    return await l(this, p).savePageData(t, i);
+    return await c(this, p).savePageData(t, i);
   }
-  async getOverviewData(t, i, s, o) {
-    var c;
-    const { data: r, error: n } = await l(this, p).getOverviewData(t, i, s, o);
-    if (n) {
-      (c = l(this, f)) == null || c.peek("danger", {
+  async getOverviewData(t, i, n, o) {
+    var l;
+    const { data: r, error: s } = await c(this, p).getOverviewData(t, i, n, o);
+    if (s) {
+      (l = c(this, b)) == null || l.peek("danger", {
         data: { message: "Failed to load overview data." }
       });
       return;
     }
-    r && l(this, S).setValue(r);
+    r && c(this, S).setValue(r);
   }
   async getAverageData() {
-    var s;
-    const { data: t, error: i } = await l(this, p).getAverageData();
+    var n;
+    const { data: t, error: i } = await c(this, p).getAverageData();
     if (i) {
-      (s = l(this, f)) == null || s.peek("danger", {
+      (n = c(this, b)) == null || n.peek("danger", {
         data: { message: "Failed to load average data." }
       });
       return;
     }
-    t && l(this, O).setValue(t);
+    t && c(this, O).setValue(t);
   }
 }
-p = new WeakMap(), f = new WeakMap(), S = new WeakMap(), O = new WeakMap();
+p = new WeakMap(), b = new WeakMap(), S = new WeakMap(), O = new WeakMap();
 const G = new te("SustainabilityContext"), Fe = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   SUSTAINABILITY_CONTEXT: G,
@@ -532,9 +539,9 @@ const G = new te("SustainabilityContext"), Fe = /* @__PURE__ */ Object.freeze(/*
   default: P
 }, Symbol.toStringTag, { value: "Module" }));
 var Ye = Object.defineProperty, He = Object.getOwnPropertyDescriptor, Q = (a, e, t, i) => {
-  for (var s = i > 1 ? void 0 : i ? He(e, t) : e, o = a.length - 1, r; o >= 0; o--)
-    (r = a[o]) && (s = (i ? r(e, t, s) : r(s)) || s);
-  return i && s && Ye(e, t, s), s;
+  for (var n = i > 1 ? void 0 : i ? He(e, t) : e, o = a.length - 1, r; o >= 0; o--)
+    (r = a[o]) && (n = (i ? r(e, t, n) : r(n)) || n);
+  return i && n && Ye(e, t, n), n;
 };
 const Je = "sustainability-carbon-rating";
 let $ = class extends re {
@@ -545,7 +552,7 @@ let $ = class extends re {
     return a == "E" || a == "F" ? "danger" : a == "D" ? "warning" : "positive";
   }
   render() {
-    return ne`
+    return se`
     <uui-tag .color=${this._getColour(this.carbonRating)}>
       ${this.carbonRating}
     </uui-tag>
@@ -556,19 +563,19 @@ Q([
   ie({ type: String })
 ], $.prototype, "carbonRating", 2);
 $ = Q([
-  se(Je)
+  ne(Je)
 ], $);
 const it = (a, e) => {
-  e.registerMany(xe), a.consumeContext(ee, async (t) => {
+  e.registerMany(ke), a.consumeContext(ee, async (t) => {
     if (!t) return;
     const i = t.getOpenApiConfiguration();
     w.setConfig({
       auth: () => t.getLatestToken(),
       baseUrl: i.base,
       credentials: i.credentials
-    }), w.interceptors.request.use(async (s, o) => {
+    }), w.interceptors.request.use(async (n, o) => {
       const r = await i.token();
-      return s.headers.set("Authorization", `Bearer ${r}`), s;
+      return n.headers.set("Authorization", `Bearer ${r}`), n;
     }), e.registerMany([
       ...le,
       ..._e
@@ -582,4 +589,4 @@ export {
   Be as c,
   it as o
 };
-//# sourceMappingURL=index-K_FP3dB7.js.map
+//# sourceMappingURL=index-jii1IAL6.js.map
