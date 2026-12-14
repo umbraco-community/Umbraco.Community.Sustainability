@@ -10,6 +10,7 @@ const e = {
     greenHostingYes: "Yes",
     greenHostingNo: "No",
     greenHostingLoading: "Loading...",
+    greenHostingUnavailable: "Unavailable",
     averageCarbonRating: "Average carbon rating",
     averagePageSize: "Average page size",
     averageCo2PerPageView: "Average CO₂ per page view",
@@ -36,4 +37,4 @@ const e = {
 export {
   e as default
 };
-//# sourceMappingURL=en-Dfekyw6n.js.map
+//# sourceMappingURL=en-C82DKNX3.js.map

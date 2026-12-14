@@ -21,6 +21,8 @@ On each content page, a Content App is added which allows users to see and bench
 
 ## Installation
 > [!IMPORTANT]
+> **v7.x** supports Umbraco v19
+> 
 > **v6.x** supports Umbraco v18
 > 
 > **v5.x** supports Umbraco v17

@@ -12,6 +12,7 @@ export default {
     greenHostingYes: 'Yes',
     greenHostingNo: 'No',
     greenHostingLoading: 'Loading...',
+    greenHostingUnavailable: 'Unavailable',
     averageCarbonRating: 'Average carbon rating',
     averagePageSize: 'Average page size',
     averageCo2PerPageView: 'Average CO\u2082 per page view',

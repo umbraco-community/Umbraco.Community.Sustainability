@@ -1,5 +1,5 @@
 import { html as _, repeat as A, css as H, state as n, customElement as L } from "@umbraco-cms/backoffice/external/lit";
-import { S as j } from "./index-RhASU_aP.js";
+import { S as j } from "./index-D0CZi_f1.js";
 import { UmbLitElement as q } from "@umbraco-cms/backoffice/lit-element";
 var g = /* @__PURE__ */ ((t) => (t.ASCENDING = "Ascending", t.DESCENDING = "Descending", t))(g || {}), F = Object.defineProperty, K = Object.getOwnPropertyDescriptor, P = (t) => {
   throw TypeError(t);
@@ -228,4 +228,4 @@ export {
   a as StatsRootWorkspaceElement,
   J as default
 };
-//# sourceMappingURL=stats-workspace.element-D0MC2RuT.js.map
+//# sourceMappingURL=stats-workspace.element-CecNL7Zk.js.map

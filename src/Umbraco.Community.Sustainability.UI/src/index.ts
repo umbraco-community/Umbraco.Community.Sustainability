@@ -18,19 +18,7 @@ export const onInit: UmbEntryPointOnInit = (host, extensionRegistry) => {
   host.consumeContext(UMB_AUTH_CONTEXT, async (authContext) => {
     if (!authContext) return;
 
-    const config = authContext.getOpenApiConfiguration();
-
-    client.setConfig({
-      auth: () => authContext.getLatestToken(),
-      baseUrl: config.base,
-      credentials: config.credentials,
-    });
-
-    client.interceptors.request.use(async (request, _options) => {
-      const token = await config.token();
-      request.headers.set('Authorization', `Bearer ${token}`);
-      return request;
-    });
+    authContext.configureClient(client);
 
     extensionRegistry.registerMany([
       ...documentManifests,
