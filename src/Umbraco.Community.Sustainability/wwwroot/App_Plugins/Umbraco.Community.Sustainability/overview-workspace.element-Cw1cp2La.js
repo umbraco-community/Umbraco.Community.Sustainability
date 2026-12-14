@@ -1,4 +1,4 @@
-import { S as C } from "./index-6MjwFhhc.js";
+import { S as C } from "./index-BCH2GIqp.js";
 import { UmbLitElement as P } from "@umbraco-cms/backoffice/lit-element";
 import { DirectionModel as A } from "@umbraco-cms/backoffice/external/backend-api";
 import { html as l, repeat as I, css as F, state as p, customElement as U } from "@umbraco-cms/backoffice/external/lit";
@@ -276,4 +276,4 @@ export {
   c as OverviewRootWorkspaceElement,
   ne as default
 };
-//# sourceMappingURL=overview-workspace.element-BaQSAIVB.js.map
+//# sourceMappingURL=overview-workspace.element-Cw1cp2La.js.map
