@@ -1,7 +1,7 @@
 import { UmbLitElement as f } from "@umbraco-cms/backoffice/lit-element";
 import { html as u, repeat as m, css as z, state as d, customElement as x } from "@umbraco-cms/backoffice/external/lit";
 import { UMB_DOCUMENT_WORKSPACE_CONTEXT as w } from "@umbraco-cms/backoffice/document";
-import { S as k } from "./index-BCH2GIqp.js";
+import { S as k } from "./index-D0CZi_f1.js";
 var $ = Object.defineProperty, D = Object.getOwnPropertyDescriptor, y = (t) => {
   throw TypeError(t);
 }, c = (t, i, e, s) => {
@@ -154,4 +154,4 @@ export {
   o as SustainabilityWorkspaceElement,
   U as default
 };
-//# sourceMappingURL=sustainability-workspace-view-Cz4qh7JY.js.map
+//# sourceMappingURL=sustainability-workspace-view-CnvzzZQP.js.map

@@ -1,12 +1,16 @@
-import { S as C } from "./index-BCH2GIqp.js";
+import { S as C } from "./index-D0CZi_f1.js";
 import { UmbLitElement as P } from "@umbraco-cms/backoffice/lit-element";
 import { DirectionModel as A } from "@umbraco-cms/backoffice/external/backend-api";
-import { html as l, repeat as I, css as F, state as p, customElement as U } from "@umbraco-cms/backoffice/external/lit";
+import { html as l, repeat as I, css as F, state as m, customElement as U } from "@umbraco-cms/backoffice/external/lit";
 function x(e = "") {
-  return { "User-Agent": "co2js/".concat("0.16.9", " ").concat(e) };
+  return { "User-Agent": "co2js/".concat("0.19.0", " ").concat(e) };
 }
 var j = Object.getOwnPropertyNames, q = (e, t) => function() {
-  return t || (0, e[j(e)[0]])((t = { exports: {} }).exports, t), t.exports;
+  try {
+    return t || (0, e[j(e)[0]])((t = { exports: {} }).exports, t), t.exports;
+  } catch (a) {
+    throw t = 0, a;
+  }
 }, G = q({
   "src/hosting-json.js"(e, t) {
     async function i(r, s) {
@@ -86,7 +90,7 @@ function Y(e, t) {
 }
 var K = Y, V = Object.defineProperty, X = Object.getOwnPropertyDescriptor, z = (e) => {
   throw TypeError(e);
-}, m = (e, t, i, a) => {
+}, p = (e, t, i, a) => {
   for (var n = a > 1 ? void 0 : a ? X(t, i) : t, o = e.length - 1, d; o >= 0; o--)
     (d = e[o]) && (n = (a ? d(t, i, n) : d(n)) || n);
   return a && n && V(t, i, n), n;
@@ -256,19 +260,19 @@ c.styles = [
       }
     `
 ];
-m([
-  p()
+p([
+  m()
 ], c.prototype, "_overviewData", 2);
-m([
-  p()
+p([
+  m()
 ], c.prototype, "_averageData", 2);
-m([
-  p()
+p([
+  m()
 ], c.prototype, "_greenHost", 2);
-m([
-  p()
+p([
+  m()
 ], c.prototype, "_greenHostFailed", 2);
-c = m([
+c = p([
   U(Z)
 ], c);
 const ne = c;
@@ -276,4 +280,4 @@ export {
   c as OverviewRootWorkspaceElement,
   ne as default
 };
-//# sourceMappingURL=overview-workspace.element-Cw1cp2La.js.map
+//# sourceMappingURL=overview-workspace.element-BFiGzdhR.js.map

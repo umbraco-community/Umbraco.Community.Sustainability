@@ -15,7 +15,7 @@ const De = {
   type: "workspaceView",
   alias: "Umbraco.Community.Sustainability.Workspace",
   name: "Sustainability Workspace",
-  js: () => import("./sustainability-workspace-view-Cz4qh7JY.js"),
+  js: () => import("./sustainability-workspace-view-CnvzzZQP.js"),
   weight: 10,
   meta: {
     icon: "icon-eco",
@@ -43,7 +43,7 @@ const De = {
   type: "workspace",
   alias: xe,
   name: "Overview Root Workspace",
-  js: () => import("./overview-workspace.element-Cw1cp2La.js"),
+  js: () => import("./overview-workspace.element-BFiGzdhR.js"),
   meta: {
     entityType: re
   }
@@ -73,7 +73,7 @@ const De = {
   type: "workspace",
   alias: qe,
   name: "Stats Root Workspace",
-  js: () => import("./stats-workspace.element-DMOjoAYt.js"),
+  js: () => import("./stats-workspace.element-CecNL7Zk.js"),
   meta: {
     entityType: se
   }
@@ -946,4 +946,4 @@ export {
   lt as c,
   Dt as o
 };
-//# sourceMappingURL=index-BCH2GIqp.js.map
+//# sourceMappingURL=index-D0CZi_f1.js.map
