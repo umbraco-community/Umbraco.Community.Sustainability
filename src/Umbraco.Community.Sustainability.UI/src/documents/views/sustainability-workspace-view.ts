@@ -44,17 +44,25 @@ export class SustainabilityWorkspaceElement extends UmbLitElement {
   }
 
   async checkPage() {
+    if (!this._documentUnique) return;
     this.waiting = true;
-    if (this._documentUnique) {
-      this.pageData = await this.#sustainabilityContext?.checkPage(this._documentUnique, false);
-      if (this.pageData) {
-        this.waiting = false;
+    try {
+      const result = await this.#sustainabilityContext?.checkPage(this._documentUnique, false);
+      if (result) {
+        this.pageData = result;
       }
+    } finally {
+      this.waiting = false;
     }
   }
 
+  // An empty result (e.g. the page failed to load) has no rating or resources, so show the first-run state.
+  get #hasReport() {
+    return !!this.pageData && (!!this.pageData.carbonRating || !!this.pageData.resourceGroups?.length);
+  }
+
   override render() {
-    if (this.pageData === undefined) {
+    if (!this.#hasReport) {
       return html`
           <uui-box headline=${this.localize.term('sustainability_loadingReport')}>
               <p><umb-localize key="sustainability_noReportYet">It looks like you haven't run a report on this page yet. Click the button below to get started.</umb-localize></p>
@@ -68,8 +76,8 @@ export class SustainabilityWorkspaceElement extends UmbLitElement {
       return html`
             <div class="container">
               ${repeat(
-        this.pageData?.resourceGroups!,
-        (group) => group.name,
+        this.pageData?.resourceGroups ?? [],
+        (group) => group.name ?? group.type,
         (group) => this.#renderResourceGroup(group)
       )}
             </div>
@@ -109,7 +117,7 @@ export class SustainabilityWorkspaceElement extends UmbLitElement {
         <p slot="header-actions" class="resource-group-header"><umb-localize key="sustainability_totalSize">Total size:</umb-localize> ${(group.totalSize / 1024).toFixed(2)}KB</p>
           <ul class="resource-list">
           ${repeat(
-      group.resources!,
+      group.resources ?? [],
             (resource) => resource.url,
             (resource) => html`<li>${resource.url} (${(resource?.size! / 1024).toFixed(2)}KB)</li>`
     )}
